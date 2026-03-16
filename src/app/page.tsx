@@ -1,65 +1,215 @@
-import Image from "next/image";
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function Home() {
+export default function HomePage() {
+  const router = useRouter();
+  const [mode, setMode] = useState<null | 'create' | 'join'>(null);
+  const [hostName, setHostName] = useState('');
+  const [roomCode, setRoomCode] = useState('');
+  const [playerName, setPlayerName] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleCreate = async () => {
+    if (hostName.trim().length < 2) { setError('Name must be at least 2 characters'); return; }
+    setLoading(true); setError(null);
+    try {
+      const res = await fetch('/api/rooms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hostName: hostName.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      sessionStorage.setItem(`player_${data.room.id}`, JSON.stringify(data.player));
+      router.push(`/room/${data.room.id}`);
+    } catch (e: any) { setError(e.message); setLoading(false); }
+  };
+
+  const handleJoin = async () => {
+    if (!roomCode.trim()) { setError('Enter a room code'); return; }
+    if (playerName.trim().length < 2) { setError('Name must be at least 2 characters'); return; }
+    setLoading(true); setError(null);
+    try {
+      const res = await fetch('/api/rooms/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: roomCode.toUpperCase(), playerName: playerName.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      sessionStorage.setItem(`player_${data.room.id}`, JSON.stringify(data.player));
+      router.push(`/room/${data.room.id}`);
+    } catch (e: any) { setError(e.message); setLoading(false); }
+  };
+
+  const back = () => { setMode(null); setError(null); setHostName(''); setRoomCode(''); setPlayerName(''); };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-dvh flex flex-col items-center relative" style={{ zIndex: 1 }}>
+
+      {/* Mandala ring decorations */}
+      <div className="mandala-bg-ring" style={{ width: 420, height: 420, top: 60, opacity: 0.4 }} />
+      <div className="mandala-bg-ring" style={{ width: 300, height: 300, top: 120, opacity: 0.3 }} />
+      <div className="mandala-bg-ring" style={{ width: 180, height: 180, top: 180, opacity: 0.25 }} />
+      {/* Center dot */}
+      <div style={{
+        position: 'absolute', left: '50%', top: 270, transform: 'translateX(-50%)',
+        width: 6, height: 6, borderRadius: '50%', background: 'rgba(200,160,60,0.5)',
+        boxShadow: '0 0 12px rgba(200,160,60,0.6)',
+      }} />
+      {/* Cross lines */}
+      <div style={{
+        position: 'absolute', left: '50%', top: 90, transform: 'translateX(-50%)',
+        width: 1, height: 360, background: 'linear-gradient(to bottom, transparent, rgba(200,160,60,0.12), transparent)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', left: '50%', top: 270, transform: 'translate(-50%, -50%)',
+        height: 1, width: 420, background: 'linear-gradient(to right, transparent, rgba(200,160,60,0.12), transparent)',
+        pointerEvents: 'none',
+      }} />
+
+      {/* Hero content */}
+      <div className="flex flex-col items-center text-center pt-24 pb-8 px-6 w-full fade-up" style={{ position: 'relative', zIndex: 2 }}>
+        <div className="label-caps mb-4 flex items-center gap-2">
+          <span style={{ fontSize: 13 }}>♪</span>
+          A MUSICAL PARTY GAME
+          <span style={{ fontSize: 13 }}>♪</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="title-display" style={{ fontSize: 'clamp(44px, 12vw, 64px)', marginBottom: 14 }}>
+          Play My<br />Playlist
+        </h1>
+        <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: 15, lineHeight: 1.6, maxWidth: 280 }}>
+          Guess who added the song · Win points · Celebrate!
+        </p>
+      </div>
+
+      {/* Star divider */}
+      <div className="star-divider fade-up-1" style={{ width: '85%', maxWidth: 360, position: 'relative', zIndex: 2 }}>
+        <span style={{ fontSize: 16 }}>★</span>
+      </div>
+
+      {/* CTA / Forms */}
+      <div className="w-full px-6 mt-6" style={{ maxWidth: 400, position: 'relative', zIndex: 2 }}>
+
+        {!mode && (
+          <div className="flex flex-col gap-3 fade-up-2">
+            <button className="btn-primary" onClick={() => setMode('create')}>
+              <span>🎉</span> Create a Room
+            </button>
+            <button className="btn-primary" onClick={() => setMode('join')}>
+              <span>🔗</span> Join with Room Code
+            </button>
+          </div>
+        )}
+
+        {mode === 'create' && (
+          <div className="card-glow p-5 fade-up flex flex-col gap-4">
+            <h2 style={{ textAlign: 'center', color: 'var(--marigold)', fontWeight: 700, fontSize: 18, letterSpacing: '0.02em' }}>
+              Create a Room
+            </h2>
+            <div>
+              <label style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+                Your Name
+              </label>
+              <input
+                className="input-field"
+                placeholder="What should we call you?"
+                value={hostName}
+                onChange={e => setHostName(e.target.value)}
+                maxLength={30}
+                autoFocus
+                onKeyDown={e => e.key === 'Enter' && handleCreate()}
+              />
+            </div>
+            {error && <p style={{ color: '#EF6B6B', fontSize: 13, textAlign: 'center' }}>⚠ {error}</p>}
+            <button className="btn-solid" onClick={handleCreate} disabled={loading}>
+              {loading ? <span className="loading-dots"><span/><span/><span/></span> : '🚀 Create Room'}
+            </button>
+            <button className="btn-ghost" onClick={back}>← Back</button>
+          </div>
+        )}
+
+        {mode === 'join' && (
+          <div className="card-glow p-5 fade-up flex flex-col gap-4">
+            <h2 style={{ textAlign: 'center', color: 'var(--marigold)', fontWeight: 700, fontSize: 18, letterSpacing: '0.02em' }}>
+              Join a Room
+            </h2>
+            <div>
+              <label style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+                Room Code
+              </label>
+              <input
+                className="input-field"
+                placeholder="ABCD12"
+                value={roomCode}
+                onChange={e => setRoomCode(e.target.value.toUpperCase())}
+                maxLength={6}
+                autoFocus
+                style={{ textAlign: 'center', letterSpacing: '0.3em', fontWeight: 700, fontSize: 22 }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+                Your Name
+              </label>
+              <input
+                className="input-field"
+                placeholder="What should we call you?"
+                value={playerName}
+                onChange={e => setPlayerName(e.target.value)}
+                maxLength={30}
+                onKeyDown={e => e.key === 'Enter' && handleJoin()}
+              />
+            </div>
+            {error && <p style={{ color: '#EF6B6B', fontSize: 13, textAlign: 'center' }}>⚠ {error}</p>}
+            <button className="btn-solid" onClick={handleJoin} disabled={loading}>
+              {loading ? <span className="loading-dots"><span/><span/><span/></span> : '🎮 Join Game'}
+            </button>
+            <button className="btn-ghost" onClick={back}>← Back</button>
+          </div>
+        )}
+      </div>
+
+      {/* How it works */}
+      {!mode && (
+        <div className="w-full px-6 mt-10 pb-12 fade-up-3" style={{ maxWidth: 400, position: 'relative', zIndex: 2 }}>
+          <div className="ornament-divider mb-6">HOW IT WORKS</div>
+
+          <div className="flex flex-col gap-3">
+            {[
+              { n: 1, text: "Everyone adds their favorite songs from Spotify" },
+              { n: 2, text: "A mystery song plays — guess who added it!" },
+              { n: 3, text: "Score points for correct guesses. Most points wins 🏆" },
+            ].map(({ n, text }) => (
+              <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div className="step-badge">{n}</div>
+                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, lineHeight: 1.5 }}>{text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Scoring pills */}
+          <div className="ornament-divider mt-8 mb-4">SCORING</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div className="card" style={{ padding: '16px 12px', textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: '#6EE7B7', fontFamily: 'Cinzel, serif' }}>+2</div>
+              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', marginTop: 4 }}>Correct guess</div>
+            </div>
+            <div className="card" style={{ padding: '16px 12px', textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--marigold)', fontFamily: 'Cinzel, serif' }}>+3</div>
+              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', marginTop: 4 }}>Nobody guesses your song</div>
+            </div>
+          </div>
         </div>
-      </main>
+      )}
+
+      {/* Footer */}
+      <div style={{ marginTop: 'auto', paddingBottom: 20, color: 'rgba(255,255,255,0.15)', fontSize: 12, textAlign: 'center', position: 'relative', zIndex: 2 }}>
+        Made with ♪ &amp; ✦ for the best parties
+      </div>
     </div>
   );
 }

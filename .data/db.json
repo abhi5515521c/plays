@@ -1,0 +1,192 @@
+{
+  "rooms": [
+    {
+      "id": "MoimFE-K-1NMHu6Q5FxL7",
+      "code": "EUL3JX",
+      "host_player_id": "AFvR2IKoMc_1Y_2WMl2sD",
+      "status": "lobby",
+      "current_round": 1,
+      "total_rounds": 0,
+      "songs_per_player": 3,
+      "created_at": "2026-03-16T18:41:28.313Z",
+      "updated_at": "2026-03-16T18:41:28.313Z"
+    },
+    {
+      "id": "YNYbqVqtFXtxpLWRzaKGq",
+      "code": "CCFWDG",
+      "host_player_id": "iiWflcseR1os-O-6I70_N",
+      "status": "lobby",
+      "current_round": 1,
+      "total_rounds": 0,
+      "songs_per_player": 3,
+      "created_at": "2026-03-16T18:44:46.308Z",
+      "updated_at": "2026-03-16T18:44:46.308Z"
+    },
+    {
+      "id": "SSzR9vr31WozAaMWIG5qD",
+      "code": "ZFJBDP",
+      "host_player_id": "-ots6MHdIXnyebl0nW-tj",
+      "status": "lobby",
+      "current_round": 1,
+      "total_rounds": 0,
+      "songs_per_player": 3,
+      "created_at": "2026-03-16T18:57:02.033Z",
+      "updated_at": "2026-03-16T18:57:02.033Z"
+    },
+    {
+      "id": "KnIi8Pz6t1AVIu7CZ3OOa",
+      "code": "QT5LJK",
+      "host_player_id": "0FYzcZ2Sc-gaDAyOgb7EY",
+      "status": "lobby",
+      "current_round": 1,
+      "total_rounds": 0,
+      "songs_per_player": 3,
+      "created_at": "2026-03-16T18:58:05.662Z",
+      "updated_at": "2026-03-16T18:58:05.662Z"
+    },
+    {
+      "id": "FAKuX-AePet6AJM1Hl-No",
+      "code": "5Q2Q5Q",
+      "host_player_id": "-Ho4QBsATgpFJlPI3dN0V",
+      "status": "lobby",
+      "current_round": 1,
+      "total_rounds": 0,
+      "songs_per_player": 3,
+      "created_at": "2026-03-16T19:02:31.711Z",
+      "updated_at": "2026-03-16T19:02:31.711Z"
+    }
+  ],
+  "players": [
+    {
+      "id": "AFvR2IKoMc_1Y_2WMl2sD",
+      "room_id": "MoimFE-K-1NMHu6Q5FxL7",
+      "name": "abhi",
+      "avatar": "🪗",
+      "is_host": true,
+      "is_ready": true,
+      "score": 0,
+      "songs_added": 0,
+      "joined_at": "2026-03-16T18:41:28.313Z"
+    },
+    {
+      "id": "iiWflcseR1os-O-6I70_N",
+      "room_id": "YNYbqVqtFXtxpLWRzaKGq",
+      "name": "HostUser",
+      "avatar": "🎻",
+      "is_host": true,
+      "is_ready": true,
+      "score": 0,
+      "songs_added": 1,
+      "joined_at": "2026-03-16T18:44:46.309Z"
+    },
+    {
+      "id": "-ots6MHdIXnyebl0nW-tj",
+      "room_id": "SSzR9vr31WozAaMWIG5qD",
+      "name": "abhi",
+      "avatar": "🎧",
+      "is_host": true,
+      "is_ready": true,
+      "score": 0,
+      "songs_added": 1,
+      "joined_at": "2026-03-16T18:57:02.033Z"
+    },
+    {
+      "id": "0FYzcZ2Sc-gaDAyOgb7EY",
+      "room_id": "KnIi8Pz6t1AVIu7CZ3OOa",
+      "name": "jsj",
+      "avatar": "🎶",
+      "is_host": true,
+      "is_ready": true,
+      "score": 0,
+      "songs_added": 3,
+      "joined_at": "2026-03-16T18:58:05.662Z"
+    },
+    {
+      "id": "-Ho4QBsATgpFJlPI3dN0V",
+      "room_id": "FAKuX-AePet6AJM1Hl-No",
+      "name": "ABHI407",
+      "avatar": "🎵",
+      "is_host": true,
+      "is_ready": true,
+      "score": 0,
+      "songs_added": 1,
+      "joined_at": "2026-03-16T19:02:31.712Z"
+    }
+  ],
+  "songs": [
+    {
+      "id": "XtMKadNhfM02jHaBwF8pd",
+      "room_id": "YNYbqVqtFXtxpLWRzaKGq",
+      "player_id": "iiWflcseR1os-O-6I70_N",
+      "spotify_track_id": "nl1mIS3435RHi3ld94QxO",
+      "title": "powerhouse",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T18:53:31.371Z"
+    },
+    {
+      "id": "fYPJlSDmh6z8Vj38vcFTn",
+      "room_id": "SSzR9vr31WozAaMWIG5qD",
+      "player_id": "-ots6MHdIXnyebl0nW-tj",
+      "spotify_track_id": "fjauuT2_z_xOt-t7707Fm",
+      "title": "powes",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T18:57:07.922Z"
+    },
+    {
+      "id": "_B1I1VcZf_n5Bszf7CARI",
+      "room_id": "KnIi8Pz6t1AVIu7CZ3OOa",
+      "player_id": "0FYzcZ2Sc-gaDAyOgb7EY",
+      "spotify_track_id": "K7VYTLXzhq1VOWLDxHy9C",
+      "title": "apos",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T18:58:18.554Z"
+    },
+    {
+      "id": "8qkDqeFWF2-52YjIbV6Vy",
+      "room_id": "KnIi8Pz6t1AVIu7CZ3OOa",
+      "player_id": "0FYzcZ2Sc-gaDAyOgb7EY",
+      "spotify_track_id": "H2Q756UoxBEXgpbNUxjPJ",
+      "title": "powerhouse",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T18:59:58.828Z"
+    },
+    {
+      "id": "37LEgcMpNYVomCRJ4Yxtg",
+      "room_id": "KnIi8Pz6t1AVIu7CZ3OOa",
+      "player_id": "0FYzcZ2Sc-gaDAyOgb7EY",
+      "spotify_track_id": "zsJ0VZavsC05-y4zd1xdZ",
+      "title": "pavazha malli",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T19:00:38.131Z"
+    },
+    {
+      "id": "o4mxyqDjecVD_9M06D8-P",
+      "room_id": "FAKuX-AePet6AJM1Hl-No",
+      "player_id": "-Ho4QBsATgpFJlPI3dN0V",
+      "spotify_track_id": "4E-TOR5MYqjwqnmkZintD",
+      "title": "Prema swaramulo",
+      "artist": "Unknown",
+      "album_art": null,
+      "preview_url": "",
+      "is_used": false,
+      "created_at": "2026-03-16T19:02:43.386Z"
+    }
+  ],
+  "rounds": [],
+  "votes": []
+}
